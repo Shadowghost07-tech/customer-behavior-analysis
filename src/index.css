@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  :root { color-scheme: dark; }
+  body {
+    @apply bg-surface-900 text-white;
+    font-family: 'Syne', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-surface-800; }
+  ::-webkit-scrollbar-thumb { @apply bg-surface-500 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-surface-400; }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-surface-800 border border-white/[0.07] rounded-xl shadow-card
+           backdrop-blur-sm transition-all duration-200;
+  }
+  .glass-card:hover {
+    @apply border-white/[0.13];
+  }
+  .kpi-card {
+    @apply glass-card p-5 flex flex-col gap-1 relative overflow-hidden;
+  }
+  .kpi-card::before {
+    content: '';
+    @apply absolute top-0 left-0 right-0 h-0.5;
+  }
+  .select-field {
+    @apply w-full bg-surface-700 border border-white/[0.07] rounded-lg
+           px-3 py-2 text-sm text-white/80 outline-none appearance-none
+           transition-colors duration-150 cursor-pointer;
+  }
+  .select-field:focus {
+    @apply border-accent/40 bg-surface-600;
+  }
+  .badge {
+    @apply inline-flex items-center font-mono text-xs px-2 py-0.5
+           rounded-md border font-medium;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-accent to-info bg-clip-text text-transparent;
+  }
+  .scrollbar-thin { scrollbar-width: thin; }
+}
